@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscrição - Portal Educacional SENAI</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="senai-165.png" type="image/png">
+
+  <style>
+    /* ============================
+       ESTILOS GERAIS
+       ============================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* FUNDO ANIMADO VANTA */
+    #background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* LOGO */
+    .login-logo img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    /* CAIXAS DE FORMULÁRIO */
+    .box {
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 40px 35px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      text-align: center;
+      transition: 0.4s;
+    }
+
+    .box h1, .box h2 {
+      color: #222291;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      margin: 10px 0 5px;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #be5820;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #a34b1b;
+    }
+
+    p a {
+      color: #555;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* ANIMAÇÃO DE APARECER */
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 600px) {
+      .box { width: 85%; padding: 30px 20px; }
+      .login-logo img { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FUNDO ANIMADO -->
+  <div id="background"></div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="login-container">
+    <div class="login-logo">
+      <img src="SENAI_logo_2024.png" alt="SENAI">
+    </div>
+
+    <!-- ============================
+         FORMULÁRIO DE INSCRIÇÃO
+         ============================ -->
+    <div class="box" id="formulario">
+      <h1>Inscrição SENAI</h1>
+      <form id="inscricaoForm">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" placeholder="Digite seu usuário" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="Digite sua senha" required>
+
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="Digite seu e-mail" required>
+
+        <label for="telefone">Número de Telefone</label>
+        <input type="tel" id="telefone" placeholder="(00) 00000-0000" required maxlength="15">
+
+        <label for="curso">Selecione o Curso</label>
+        <select id="curso" required>
+          <option value="">-- Escolha um curso --</option>
+          <option value="automacao">Automação Industrial</option>
+          <option value="mecanica">Mecânica</option>
+          <option value="eletrica">Elétrica</option>
+          <option value="ds">Desenvolvimento de Sistemas</option>
+        </select>
+
+        <button type="submit">Enviar Inscrição</button>
+      </form>
+      <p><a id="jaAluno">Já sou aluno!</a></p>
+    </div>
+
+    <!-- ============================
+         TELA DE CONFIRMAÇÃO
+         ============================ -->
+    <div class="box" id="confirmacao" style="display: none;">
+      <h2>Inscrição Enviada com Sucesso!</h2>
+      <p>Obrigado por se inscrever no SENAI. Entraremos em contato por e-mail.</p>
+      <button id="voltar">Voltar</button>
+    </div>
+
+    <!-- ============================
+         FORMULÁRIO DE ENRIQUECIMENTO
+         ============================ -->
+    <div class="box" id="enriquecimento" style="display: none;">
+      <h2>Formulário de Enriquecimento de Dados</h2>
+      <form id="formEnriquecimento">
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" required>
+
+        <label for="nascimento">Data de Nascimento</label>
+        <input type="date" id="nascimento" required>
+
+        <label for="endereco">Endereço Completo</label>
+        <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required>
+
+        <label for="cep">CEP</label>
+        <input type="text" id="cep" placeholder="00000-000" maxlength="9" required>
+
+        <label for="genero">Gênero</label>
+        <select id="genero" required>
+          <option value="">-- Selecione --</option>
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
+          <option value="outro">Outro</option>
+        </select>
+
+        <button type="submit">Salvar Dados</button>
+      </form>
+      <button id="voltarForm">Voltar</button>
+    </div>
+  </div>
+
+  <!-- ============================
+       SCRIPTS JS
+       ============================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script>
+    // INICIALIZA O FUNDO ANIMADO
+    window.addEventListener('load', function() {
+      VANTA.NET({
+        el: "#background",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        color: 0xd45b13,
+        backgroundColor: 0x222291,
+        points: 16.00,
+        maxDistance: 19.00,
+        spacing: 14.00
+      });
+    });
+
+    // SELECIONA ELEMENTOS DO HTML
+    const form = document.getElementById("inscricaoForm");
+    const formulario = document.getElementById("formulario");
+    const confirmacao = document.getElementById("confirmacao");
+    const enriquecimento = document.getElementById("enriquecimento");
+
+    const voltar = document.getElementById("voltar");
+    const voltarForm = document.getElementById("voltarForm");
+    const telefoneInput = document.getElementById("telefone");
+    const jaAluno = document.getElementById("jaAluno");
+
+    // MÁSCARA AUTOMÁTICA DE TELEFONE
+    telefoneInput.addEventListener("input", function (e) {
+      let valor = e.target.value.replace(/\D/g, "");
+      if (valor.length > 11) valor = valor.slice(0, 11);
+
+      if (valor.length > 10) {
+        valor = valor.replace(/^(\d{2})(\d{5})(\d{4}).*/, "($1) $2-$3");
+      } else if (valor.length > 6) {
+        valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+      } else if (valor.length > 2) {
+        valor = valor.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+      } else {
+        valor = valor.replace(/^(\d*)/, "($1");
+      }
+      e.target.value = valor;
+    });
+
+    // AO ENVIAR INSCRIÇÃO, MOSTRA CONFIRMAÇÃO
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      formulario.style.display = "none";
+      confirmacao.style.display = "block";
+    });
+
+    // BOTÃO VOLTAR PARA O FORMULÁRIO PRINCIPAL
+    voltar.addEventListener("click", function() {
+      confirmacao.style.display = "none";
+      formulario.style.display = "block";
+    });
+
+    // BOTÃO "JÁ SOU ALUNO" MOSTRA O FORMULÁRIO DE ENRIQUECIMENTO
+    jaAluno.addEventListener("click", () => {
+      formulario.style.display = "none";
+      enriquecimento.style.display = "block";
+    });
+
+    // BOTÃO VOLTAR DO ENRIQUECIMENTO
+    voltarForm.addEventListener("click", () => {
+      enriquecimento.style.display = "none";
+      formulario.style.display = "block";
+    });
+
+    // SALVA DADOS DO FORMULÁRIO DE ENRIQUECIMENTO (SIMULADO)
+    document.getElementById("formEnriquecimento").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Dados salvos com sucesso! Obrigado por atualizar suas informações.");
+    });
+  </script>
+
+</body>
+</html>
